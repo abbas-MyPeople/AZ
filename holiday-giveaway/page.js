@@ -93,7 +93,7 @@ function fieldErr(id,msg){var i=$(id),e=$(id+"-e");if(!i||!e)return;e.textConten
 function igClean(v){v=(v||"").trim();var m=v.match(/instagram\.com\/([A-Za-z0-9._]+)/i);if(m)v=m[1];return v.replace(/^@+/,"")}
 function igOk(v){return /^[A-Za-z0-9._]{1,30}$/.test(v)}
 function phoneOk(v){var d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="1")d=d.slice(1);return d.length===10&&/^[2-9]/.test(d)}
-var REEL=/^(https?:\/\/)?(www\.|m\.)?instagram\.com\/(reel|reels|p)\/[A-Za-z0-9_-]{5,}/i;
+var REEL=/^(https?:\/\/)?(www\.|m\.)?instagram\.com\/(share\/(reel\/|p\/)?|([A-Za-z0-9._]{1,30}\/)?(reel|reels|p)\/)[A-Za-z0-9_-]{5,}/i;
 function minDate(){return ct(Date.now()).key}
 
 var JUST={};
