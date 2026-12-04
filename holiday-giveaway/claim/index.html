@@ -88,6 +88,7 @@ footer{padding:0 0 40px;font-size:14.5px;color:var(--ink2)}
     <form id="f" novalidate>
       <div class="f"><label for="cName" data-i="lName">Your name</label><input id="cName" name="name" autocomplete="name" required><p class="err" id="cName-e" aria-live="polite"></p></div>
       <div class="f"><label for="cPhone" data-i="lPhone">Phone</label><input id="cPhone" dir="ltr" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(832) 555-0123" required><p class="err" id="cPhone-e" aria-live="polite"></p></div>
+      <div class="f"><label for="cEmail"><span data-i="lEmail">Email</span> <small data-i="optE">(if your prize is sent by email)</small></label><input id="cEmail" dir="ltr" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><p class="err" id="cEmail-e" aria-live="polite"></p></div>
       <div class="f"><label for="cDate"><span data-i="lDate">Preferred date</span> <small data-i="opt2">(if your prize needs a booking)</small></label><input id="cDate" name="preferred_date" type="date"><p class="err" id="cDate-e" aria-live="polite"></p></div>
       <div class="f"><label for="cNotes"><span data-i="lNotes">Notes</span> <small data-i="opt">(optional)</small></label><textarea id="cNotes" name="notes" maxlength="600" data-i-ph="phNotes" placeholder="Time of day, number of people, anything we should know…"></textarea></div>
       <div class="hp" aria-hidden="true"><label for="cHp">Leave empty</label><input id="cHp" name="_hp" tabindex="-1" autocomplete="off"></div>
@@ -104,7 +105,7 @@ footer{padding:0 0 40px;font-size:14.5px;color:var(--ink2)}
 "use strict";
 var API="https://wok-voice.fly.dev/gateway/form/az-giveaway-claim";
 var T={
-en:{eName:"Please enter your name.",ePhone:"Please enter a 10-digit US phone number.",eDate:"Please choose a date from today on, or leave it empty.",
+en:{eName:"Please enter your name.",eEmail:"Please check your email address, or leave it empty.",ePhone:"Please enter a 10-digit US phone number.",eDate:"Please choose a date from today on, or leave it empty.",
 noToken:"This link is missing its claim code. Please open the link from our Instagram message again.",
 badToken:"We could not find this claim link. Please open the link from our Instagram message again.",
 used:"This prize has already been claimed. If that was not you, call (408) 393-6716.",
@@ -113,14 +114,14 @@ rate:"Too many tries from this network in the last hour. Please try again in an 
 net:"We could not send this right now. Please try again in a few minutes.",sending:"Sending…",
 won:"You won {prize} from {business}",okLine:"{business} has your details and will reach out to book your prize. Questions: (408) 393-6716.",
 okPlain:"Your details are in. The business giving your prize will reach out to book it. Questions: (408) 393-6716."},
-hi:{k:"ह्यूस्टन हॉलिडे गिवअवे",h:"अपना इनाम क्लेम करें",lede:"अपनी जानकारी भेजें, और इनाम देने वाला बिज़नेस उसे बुक करने के लिए आपसे संपर्क करेगा। हमारे मैसेज के 48 घंटे के अंदर क्लेम करें।",lName:"आपका नाम",lPhone:"फ़ोन",lDate:"पसंद की तारीख",opt2:"(अगर आपके इनाम के लिए बुकिंग चाहिए)",terms:"क्लेम करके आप वे इनाम शर्तें मानते हैं जो हमने आपको इंस्टाग्राम मैसेज में भेजी हैं।",lNotes:"नोट्स",opt:"(ज़रूरी नहीं)",phNotes:"दिन का समय, कितने लोग, कुछ और जो हमें जानना चाहिए…",btn:"मेरा इनाम क्लेम करें",
+hi:{k:"ह्यूस्टन हॉलिडे गिवअवे",h:"अपना इनाम क्लेम करें",lede:"अपनी जानकारी भेजें, और इनाम देने वाला बिज़नेस उसे बुक करने के लिए आपसे संपर्क करेगा। हमारे मैसेज के 48 घंटे के अंदर क्लेम करें।",lName:"आपका नाम",lPhone:"फ़ोन",lEmail:"ईमेल",optE:"(अगर आपका इनाम ईमेल से भेजा जाता है)",eEmail:"कृपया अपना ईमेल पता जाँचें, या इसे खाली छोड़ दें।",lDate:"पसंद की तारीख",opt2:"(अगर आपके इनाम के लिए बुकिंग चाहिए)",terms:"क्लेम करके आप वे इनाम शर्तें मानते हैं जो हमने आपको इंस्टाग्राम मैसेज में भेजी हैं।",lNotes:"नोट्स",opt:"(ज़रूरी नहीं)",phNotes:"दिन का समय, कितने लोग, कुछ और जो हमें जानना चाहिए…",btn:"मेरा इनाम क्लेम करें",
 safe:"हम विजेताओं को सिर्फ़ @azrestaurantpartners से मैसेज करते हैं। हम कभी पैसे, कार्ड की जानकारी, पासवर्ड या कोड नहीं माँगते।",f1:"सवाल? (408) 393-6716 पर कॉल करें या इंस्टाग्राम पर @azrestaurantpartners को मैसेज करें।",back:"गिवअवे का पेज",
 eName:"कृपया अपना नाम लिखें।",ePhone:"कृपया 10 अंकों का US फ़ोन नंबर लिखें।",eDate:"कृपया आज या आगे की तारीख चुनें।",
 noToken:"इस लिंक में क्लेम कोड नहीं है। कृपया हमारे इंस्टाग्राम मैसेज वाला लिंक फिर से खोलें।",badToken:"यह क्लेम लिंक नहीं मिला। कृपया हमारे इंस्टाग्राम मैसेज वाला लिंक फिर से खोलें।",
 used:"यह इनाम पहले ही क्लेम हो चुका है। अगर वह आप नहीं थे, तो (408) 393-6716 पर कॉल करें।",expired:"यह क्लेम लिंक खत्म हो गया है। इनाम क्लेम करने के लिए 48 घंटे होते हैं, और यह इनाम अगले चुने गए व्यक्ति को चला गया है।",
 rate:"पिछले एक घंटे में इस नेटवर्क से बहुत बार कोशिश हुई। कृपया एक घंटे बाद फिर कोशिश करें।",net:"अभी यह नहीं भेजा जा सका। कृपया कुछ मिनट बाद फिर कोशिश करें।",sending:"भेज रहे हैं…",
 won:"आपने {business} की तरफ़ से {prize} जीता",okLine:"{business} के पास आपकी जानकारी है और वे आपका इनाम बुक करने के लिए संपर्क करेंगे। सवाल: (408) 393-6716।",okPlain:"आपकी जानकारी मिल गई। इनाम देने वाला बिज़नेस उसे बुक करने के लिए संपर्क करेगा। सवाल: (408) 393-6716।"},
-ur:{k:"ہیوسٹن ہالیڈے گیو اوے",h:"اپنا انعام کلیم کریں",lede:"اپنی معلومات بھیجیں، اور انعام دینے والا کاروبار اسے بک کرنے کے لیے آپ سے رابطہ کرے گا۔ ہمارے میسج کے 48 گھنٹے کے اندر کلیم کریں۔",lName:"آپ کا نام",lPhone:"فون",lDate:"پسند کی تاریخ",opt2:"(اگر آپ کے انعام کے لیے بکنگ چاہیے)",terms:"کلیم کر کے آپ وہ انعام کی شرائط مانتے ہیں جو ہم نے آپ کو انسٹاگرام میسج میں بھیجی ہیں۔",lNotes:"نوٹس",opt:"(ضروری نہیں)",phNotes:"دن کا وقت، کتنے لوگ، کچھ اور جو ہمیں جاننا چاہیے…",btn:"میرا انعام کلیم کریں",
+ur:{k:"ہیوسٹن ہالیڈے گیو اوے",h:"اپنا انعام کلیم کریں",lede:"اپنی معلومات بھیجیں، اور انعام دینے والا کاروبار اسے بک کرنے کے لیے آپ سے رابطہ کرے گا۔ ہمارے میسج کے 48 گھنٹے کے اندر کلیم کریں۔",lName:"آپ کا نام",lPhone:"فون",lEmail:"ای میل",optE:"(اگر آپ کا انعام ای میل سے بھیجا جاتا ہے)",eEmail:"براہ کرم اپنا ای میل پتہ چیک کریں، یا اسے خالی چھوڑ دیں۔",lDate:"پسند کی تاریخ",opt2:"(اگر آپ کے انعام کے لیے بکنگ چاہیے)",terms:"کلیم کر کے آپ وہ انعام کی شرائط مانتے ہیں جو ہم نے آپ کو انسٹاگرام میسج میں بھیجی ہیں۔",lNotes:"نوٹس",opt:"(ضروری نہیں)",phNotes:"دن کا وقت، کتنے لوگ، کچھ اور جو ہمیں جاننا چاہیے…",btn:"میرا انعام کلیم کریں",
 safe:"ہم فاتحین کو صرف @azrestaurantpartners سے میسج کرتے ہیں۔ ہم کبھی پیسے، کارڈ کی معلومات، پاس ورڈ یا کوڈ نہیں مانگتے۔",f1:"سوال؟ (408) 393-6716 پر کال کریں یا انسٹاگرام پر @azrestaurantpartners کو میسج کریں۔",back:"گیو اوے کا صفحہ",
 eName:"براہ کرم اپنا نام لکھیں۔",ePhone:"براہ کرم 10 ہندسوں کا US فون نمبر لکھیں۔",eDate:"براہ کرم آج یا آگے کی تاریخ چنیں۔",
 noToken:"اس لنک میں کلیم کوڈ نہیں ہے۔ براہ کرم ہمارے انسٹاگرام میسج والا لنک دوبارہ کھولیں۔",badToken:"یہ کلیم لنک نہیں ملا۔ براہ کرم ہمارے انسٹاگرام میسج والا لنک دوبارہ کھولیں۔",
@@ -157,10 +158,11 @@ $("f").addEventListener("submit",function(e){e.preventDefault();
   var n=$("cName").value.trim(),p=$("cPhone").value.trim(),d=$("cDate").value,bad=[];
   fe("cName",n.length<2?t("eName"):"");if(n.length<2)bad.push("cName");
   fe("cPhone",!phoneOk(p)?t("ePhone"):"");if(!phoneOk(p))bad.push("cPhone");
+  var em=$("cEmail").value.trim(),emOk=!em||/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(em);fe("cEmail",emOk?"":t("eEmail"));if(!emOk)bad.push("cEmail");
   var dOk=!d||(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=today());fe("cDate",dOk?"":t("eDate"));if(!dOk)bad.push("cDate");
   if(bad.length){$(bad[0]).focus();return}
   var btn=$("btn"),lab=btn.innerHTML;btn.disabled=true;btn.textContent=t("sending");$("fErr").textContent="";state=null;draw();
-  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token,name:n,phone:p,preferred_date:d,notes:$("cNotes").value.trim(),_hp:$("cHp").value})})
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token,name:n,phone:p,email:em,preferred_date:d,notes:$("cNotes").value.trim(),_hp:$("cHp").value})})
   .then(function(r){return r.json().catch(function(){return {ok:false}})})
   .then(function(j){if(j&&j.ok){res=j;state="ok";draw();$("ok").focus();window.scrollTo(0,0);return}
     var k=reasonKey(j&&(j.reason||j.error));if(k==="rate"||k==="net"){$("fErr").textContent=t(k);return}
