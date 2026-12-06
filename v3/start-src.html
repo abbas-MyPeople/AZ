@@ -84,8 +84,10 @@ footer a{color:var(--deep)}
       <input type="text" name="restaurant" autocomplete="organization" aria-label="Restaurant and city" placeholder="Restaurant and city" data-ph="ph_rest" required>
       <input type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-label="Phone" placeholder="Phone" data-ph="ph_phone" required>
       <input type="email" name="email" autocomplete="email" aria-label="Email (optional)" placeholder="Email (optional)" data-ph="ph_email">
+      <input type="text" name="app_sales" autocomplete="off" aria-label="About how much do you sell on the apps a month? (optional)" placeholder="About how much do you sell on the apps a month? (optional)" data-ph="ph_sales" hidden>
       <button type="submit" class="btn" id="leadSend" data-i="send">Build my free demo</button>
       <p class="formnote" id="leadNote" data-i="note">We call you back the same day. English, Hindi, Urdu or Spanish.</p>
+      <p class="formnote sms" data-i="sms">By sending, you agree AZ Restaurant Partners may text you about your request. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/privacy/">Privacy</a></p>
     </form>
   </div>
 
@@ -104,8 +106,8 @@ __TRACKING__
 <script>
 (function(){
 var AZ_I18N={"en":{},
-"hi":{"seen":"ह्यूस्टन टीवी पर दिखाया गया","h1":"हम आज ही कॉल करेंगे। आपके अपने मेन्यू पर मुफ़्त डेमो।","sub":"बस तीन चीज़ें। हम उस पर आपका रेस्टोरेंट बनाकर 10 मिनट में दिखाते हैं। देखने का न कोई ख़र्च, न कॉन्ट्रैक्ट।","ph_name":"आपका नाम","ph_rest":"रेस्टोरेंट और शहर","ph_phone":"फ़ोन","ph_email":"ईमेल (ज़रूरी नहीं)","send":"मेरा मुफ़्त डेमो बनाइए","note":"हम उसी दिन कॉल करते हैं। अंग्रेज़ी, हिंदी, उर्दू या स्पेनिश में।","err":"अपना नाम, रेस्टोरेंट और फ़ोन नंबर डालिए ताकि हम कॉल कर सकें।","err_email":"यह ईमेल सही नहीं लगता। ठीक कीजिए या ख़ाली छोड़ दीजिए।","sending":"भेज रहे हैं...","sent":"भेज दिया","ok":"मिल गया। हम आज ही कॉल करेंगे।","fail":"यह नहीं गया। <a href=\"tel:+14083936716\">(408) 393-6716</a> पर कॉल करें या <a href=\"mailto:hello@azrestaurantpartners.com\">hello@azrestaurantpartners.com</a> पर ईमेल करें।","n0":"~800","n1":"हर महीने ऑर्डर, अक्टूबर से हर एक मेहमान ने ख़ुद दिया","n2":"मेहमानों के ऑर्डर ख़ुद मेहमान देते हैं, हमारे अपने रेस्टोरेंट में","n3":"टेबल और फ़ोन पर भाषाएँ"},
-"ur":{"seen":"ہیوسٹن ٹی وی پر دکھایا گیا","h1":"ہم آج ہی کال کریں گے۔ آپ کے اپنے مینو پر مفت ڈیمو۔","sub":"بس تین چیزیں۔ ہم اس پر آپ کا ریسٹورنٹ بنا کر 10 منٹ میں دکھاتے ہیں۔ دیکھنے کا نہ کوئی خرچ، نہ کانٹریکٹ۔","ph_name":"آپ کا نام","ph_rest":"ریسٹورنٹ اور شہر","ph_phone":"فون","ph_email":"ای میل (ضروری نہیں)","send":"میرا مفت ڈیمو بنائیں","note":"ہم اسی دن کال کرتے ہیں۔ انگریزی، ہندی، اردو یا ہسپانوی میں۔","err":"اپنا نام، ریسٹورنٹ اور فون نمبر ڈالیں تاکہ ہم کال کر سکیں۔","err_email":"یہ ای میل صحیح نہیں لگتی۔ ٹھیک کریں یا خالی چھوڑ دیں۔","sending":"بھیج رہے ہیں...","sent":"بھیج دیا","ok":"مل گیا۔ ہم آج ہی کال کریں گے۔","fail":"یہ نہیں گیا۔ <a href=\"tel:+14083936716\">(408) 393-6716</a> پر کال کریں یا <a href=\"mailto:hello@azrestaurantpartners.com\">hello@azrestaurantpartners.com</a> پر ای میل کریں۔","n0":"~800","n1":"ہر مہینے آرڈر، اکتوبر سے ہر ایک مہمان نے خود دیا","n2":"مہمانوں کے آرڈر خود مہمان دیتے ہیں، ہمارے اپنے ریسٹورنٹ میں","n3":"ٹیبل اور فون پر زبانیں"}};
+"hi":{"seen":"ह्यूस्टन टीवी पर दिखाया गया","h1":"हम आज ही कॉल करेंगे। आपके अपने मेन्यू पर मुफ़्त डेमो।","sub":"बस तीन चीज़ें। हम उस पर आपका रेस्टोरेंट बनाकर 10 मिनट में दिखाते हैं। देखने का न कोई ख़र्च, न कॉन्ट्रैक्ट।","ph_name":"आपका नाम","ph_rest":"रेस्टोरेंट और शहर","ph_phone":"फ़ोन","ph_email":"ईमेल (ज़रूरी नहीं)","ph_sales":"ऐप्स पर हर महीने लगभग कितनी बिक्री होती है? (ज़रूरी नहीं)","send":"मेरा मुफ़्त डेमो बनाइए","note":"हम उसी दिन कॉल करते हैं। अंग्रेज़ी, हिंदी, उर्दू या स्पेनिश में।","err":"अपना नाम, रेस्टोरेंट और फ़ोन नंबर डालिए ताकि हम कॉल कर सकें।","err_email":"यह ईमेल सही नहीं लगता। ठीक कीजिए या ख़ाली छोड़ दीजिए।","sending":"भेज रहे हैं...","sent":"भेज दिया","ok":"मिल गया। हम आज ही कॉल करेंगे।","fail":"यह नहीं गया। <a href=\"tel:+14083936716\">(408) 393-6716</a> पर कॉल करें या <a href=\"mailto:hello@azrestaurantpartners.com\">hello@azrestaurantpartners.com</a> पर ईमेल करें।","n0":"~800","n1":"हर महीने ऑर्डर, अक्टूबर से हर एक मेहमान ने ख़ुद दिया","n2":"मेहमानों के ऑर्डर ख़ुद मेहमान देते हैं, हमारे अपने रेस्टोरेंट में","n3":"टेबल और फ़ोन पर भाषाएँ","sms":"भेजकर आप सहमत हैं कि AZ Restaurant Partners आपके अनुरोध के बारे में आपको टेक्स्ट कर सकता है। मैसेज और डेटा शुल्क लग सकते हैं। बंद करने के लिए STOP लिखें। <a href=\"/privacy/\">Privacy</a>"},
+"ur":{"seen":"ہیوسٹن ٹی وی پر دکھایا گیا","h1":"ہم آج ہی کال کریں گے۔ آپ کے اپنے مینو پر مفت ڈیمو۔","sub":"بس تین چیزیں۔ ہم اس پر آپ کا ریسٹورنٹ بنا کر 10 منٹ میں دکھاتے ہیں۔ دیکھنے کا نہ کوئی خرچ، نہ کانٹریکٹ۔","ph_name":"آپ کا نام","ph_rest":"ریسٹورنٹ اور شہر","ph_phone":"فون","ph_email":"ای میل (ضروری نہیں)","ph_sales":"ایپس پر ہر مہینے تقریباً کتنی سیل ہوتی ہے؟ (ضروری نہیں)","send":"میرا مفت ڈیمو بنائیں","note":"ہم اسی دن کال کرتے ہیں۔ انگریزی، ہندی، اردو یا ہسپانوی میں۔","err":"اپنا نام، ریسٹورنٹ اور فون نمبر ڈالیں تاکہ ہم کال کر سکیں۔","err_email":"یہ ای میل صحیح نہیں لگتی۔ ٹھیک کریں یا خالی چھوڑ دیں۔","sending":"بھیج رہے ہیں...","sent":"بھیج دیا","ok":"مل گیا۔ ہم آج ہی کال کریں گے۔","fail":"یہ نہیں گیا۔ <a href=\"tel:+14083936716\">(408) 393-6716</a> پر کال کریں یا <a href=\"mailto:hello@azrestaurantpartners.com\">hello@azrestaurantpartners.com</a> پر ای میل کریں۔","n0":"~800","n1":"ہر مہینے آرڈر، اکتوبر سے ہر ایک مہمان نے خود دیا","n2":"مہمانوں کے آرڈر خود مہمان دیتے ہیں، ہمارے اپنے ریسٹورنٹ میں","n3":"ٹیبل اور فون پر زبانیں","sms":"بھیج کر آپ متفق ہیں کہ AZ Restaurant Partners آپ کی درخواست کے بارے میں آپ کو ٹیکسٹ کر سکتا ہے۔ میسج اور ڈیٹا چارجز لگ سکتے ہیں۔ بند کرنے کے لیے STOP لکھیں۔ <a href=\"/privacy/\">Privacy</a>"}};
 var en={"err":"Add your name, restaurant and a phone number so we can call you.","err_email":"That email doesn't look right. Fix it or leave it empty.","sending":"Sending...","sent":"Sent","ok":"Got it. We call you today.","fail":"That didn't send. Call <a href=\"tel:+14083936716\">(408) 393-6716</a> or email <a href=\"mailto:hello@azrestaurantpartners.com\">hello@azrestaurantpartners.com</a>."};
 document.querySelectorAll("[data-i]").forEach(function(el){ en[el.getAttribute("data-i")]=el.innerHTML; });
 document.querySelectorAll("[data-ph]").forEach(function(el){ en[el.getAttribute("data-ph")]=el.placeholder; });
@@ -127,6 +129,20 @@ if(saved&&saved!=="en") setLang(saved);
 /* Which post sent this person: ?src=x|li|rd&d=<calendar day>. Kept per visit so the lead carries it. */
 var qs=new URLSearchParams(location.search), SRC=qs.get("src")||"", DAY=qs.get("d")||"", POST=qs.get("p")||"";
 try{ if(SRC){ sessionStorage.setItem("azsocial", JSON.stringify({src:SRC,d:DAY,p:POST})); } else { var s=JSON.parse(sessionStorage.getItem("azsocial")||"null"); if(s){ SRC=s.src; DAY=s.d; POST=s.p; } } }catch(e){}
+/* Which free check a DM keyword asked for: ?k=CALLS etc. The page and the lead both say it. */
+var CHECKS={
+  CALLS:["Does your phone get answered in the rush?","Tell us your restaurant. We call it during your dinner rush and show you exactly what a hungry caller gets.","Test my phone line","rush-hour phone test"],
+  FEES:["What are the apps really keeping?","Tell us your restaurant. We work out what DoorDash, Uber Eats and Grubhub keep from your orders, and how much of it you could keep.","Show me my app fees","delivery app fee check"],
+  NOSHOW:["What are no-shows costing you?","Tell us your restaurant. We show you what an empty booked table costs and how restaurants like yours stop it.","Show me my no-show cost","no-show check"],
+  MENU:["Can AI assistants find your menu?","Tell us your restaurant. We show you what ChatGPT and Google say about you today.","Show me what AI says","AI menu visibility check"],
+  REVIEWS:["Which reviews are costing you guests?","Tell us your restaurant. We show you the reviews that need an answer and what to say back.","Show me my reviews","review check"]
+};
+var KW=(qs.get("k")||"").toUpperCase(), CK=CHECKS[KW]||null;
+try{ if(CK){ sessionStorage.setItem("azcheck",KW); } else { KW=sessionStorage.getItem("azcheck")||""; CK=CHECKS[KW]||null; } }catch(e){}
+if(CK){ var h=document.querySelector("h1"), sb=document.querySelector(".sub"), bt=document.getElementById("leadSend");
+  h.textContent=CK[0]; h.removeAttribute("data-i"); sb.textContent=CK[1]; sb.removeAttribute("data-i"); bt.textContent=CK[2]; bt.removeAttribute("data-i");
+  /* FEES only: their monthly app sales turn "per $1,000" into their own number. Optional. */
+  if(KW==="FEES"){ document.querySelector('#leadForm [name="app_sales"]').hidden=false; } }
 function socialTag(){ return SRC ? ("social="+SRC+(DAY?" d="+DAY:"")+(POST?" p="+POST:"")) : ""; }
 
 var f=document.getElementById("leadForm"), btn=document.getElementById("leadSend"), note=document.getElementById("leadNote");
@@ -138,10 +154,11 @@ f.addEventListener("submit",function(e){
   fd.forEach(function(v,k){ d[k]=String(v).trim(); });
   if(!d.name||!d.restaurant||(d.phone||"").replace(/\D/g,"").length<10){ note.className="formnote err"; note.textContent=azT("err"); return; }
   if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ note.className="formnote err"; note.textContent=azT("err_email"); return; }
-  d.role="A restaurant owner"; d.interests="Free demo on my menu";
+  if(KW!=="FEES") delete d.app_sales;
+  d.role="A restaurant owner"; d.interests=CK?("Free check "+KW+": "+CK[3]):"Free demo on my menu";
   d.message="Signed up on /start. Page language: "+document.documentElement.lang+(socialTag()?". From: "+socialTag():"");
   d._website=d._honey||""; delete d._honey;
-  d._subject="AZ free demo request - "+d.restaurant;
+  d._subject=(CK?"AZ free check "+KW+" - ":"AZ free demo request - ")+d.restaurant;
   var base=(window.azSource&&window.azSource())||"direct / none";
   d.source=socialTag() ? (socialTag()+" · "+base) : base;
   d._template="table"; d._captcha="false";
@@ -152,7 +169,7 @@ f.addEventListener("submit",function(e){
     .then(function(b){ if(!b||b.received!==true) throw 0;
       f.reset(); btn.textContent=azT("sent"); note.className="formnote ok"; note.textContent=azT("ok");
       track("form_success",{form:"start",src:SRC,day:DAY,post:POST}); })
-    .catch(function(){ btn.disabled=false; btn.textContent=azT("send"); note.className="formnote err"; note.innerHTML=azT("fail");
+    .catch(function(){ btn.disabled=false; btn.textContent=CK?CK[2]:azT("send"); note.className="formnote err"; note.innerHTML=azT("fail");
       track("form_error",{form:"start"}); });
 });
 })();
