@@ -63,9 +63,9 @@ var MON={en:["Dec","Jan"],hi:["दिसंबर","जनवरी"],ur:["دس�
 function drawCal(){
   var ul=$("cal"),h="",now=phase()==="live"?ct(Date.now()).key:null,last=0;
   Object.keys(PRIZES).forEach(function(k){last=Math.max(last,dayNum(k))});
-  var cur=dayKey()?dayNum(dayKey()):32,shown=Math.min(32,Math.max(last,cur)+3);
-  $("calMore").hidden=shown>=32||!ul.classList.contains("short");
-  for(var i=0;i<32;i++){
+  var N=typeof NDAYS==="number"?NDAYS:32,cur=dayKey()?dayNum(dayKey()):N,shown=Math.min(N,Math.max(last,cur)+3);
+  $("calMore").hidden=shown>=N||!ul.classList.contains("short");
+  for(var i=0;i<N;i++){
     var dec=i<31,dn=dec?i+1:1,key=(dec?"2026-12-":"2027-01-")+String(dn).padStart(2,"0"),pz=PRIZES[key];
     var date=(MON[lang]||MON.en)[dec?0:1]+" "+dn,label=t("day")+" "+(i+1)+", "+date,cls=(key===now?" now":"")+(i>=shown?" later":"");
     if(pz){h+='<li class="lit'+cls+'"><span class="d">'+esc(date)+' <small>'+esc(t("day")+" "+(i+1))+'</small></span><span><span class="p">'+esc(pz.p[lang]||pz.p.en)+'</span><br><span class="s">'+esc(pz.s)+'</span></span></li>';}
