@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 PLACES_BASE = "https://places.googleapis.com/v1"
 TICKETMASTER_BASE = "https://app.ticketmaster.com/discovery/v2/events.json"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = os.environ.get("OPP_GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.environ.get("OPP_GROQ_MODEL", "openai/gpt-oss-120b")   # llama-3.3-70b shut down 2026-08-16 (Groq)
 
 UA = "AZRestaurantPartners-OpportunityFinder/1.0 (+https://azrestaurantpartners.com)"
 

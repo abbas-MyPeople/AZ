@@ -23,7 +23,7 @@ HONESTY RULES (copied from the Wok & Karahi probe, analytics/aeo.py, where each 
     name back out of the question - free points that can never move (W&K ran 19 weeks at exactly
     8/25 from that alone). Enforced at import by _assert_panel_is_discovery().
   - Every engine is labelled with its MODE. Live-web engines answer with retrieval, the way the
-    consumer apps do. Groq (llama-3.3-70b) is the lone MODEL-MEMORY control so the split has a
+    consumer apps do. Groq (gpt-oss-120b) is the lone MODEL-MEMORY control so the split has a
     baseline; it is not a measure of the web.
   - Modes are compared with ==, never `in` ("live web" is a substring of the memory label).
   - No key -> the engine is not probed and is listed under "skipped". Nothing is faked.
@@ -140,11 +140,13 @@ CLAUDE_SEARCH_TOOL = "web_search_20260209"
 ENGINES = [
     # key, display, env var, kind, endpoint, model, mode
     ("sonar", "Perplexity Sonar", "OPENROUTER_API_KEY", "openai", _OR, "perplexity/sonar", LIVE_WEB),
-    ("gpt_web", "ChatGPT (GPT-4o mini + live web)", "OPENROUTER_API_KEY", "openai", _OR, "openai/gpt-4o-mini:online", LIVE_WEB),
+    # OpenAI shuts gpt-4o-mini down 2027-01-14 (its deprecations page); gpt-6-luna is the named replacement.
+    ("gpt_web", "ChatGPT (GPT-6 Luna + live web)", "OPENROUTER_API_KEY", "openai", _OR, "openai/gpt-6-luna:online", LIVE_WEB),
     # Gemini 2.5 Flash leaves OpenRouter 2026-12-01; 3.8 Flash is the current Flash on its live list (2026-11-25).
     ("gemini_web", "Gemini 3.8 Flash (+ live web)", "OPENROUTER_API_KEY", "openai", _OR, "google/gemini-3.8-flash:online", LIVE_WEB),
     ("claude_web", f"Claude ({CLAUDE_MODEL}, Anthropic direct, live web)", "ANTHROPIC_API_KEY", "anthropic", _ANTHROPIC, CLAUDE_MODEL, LIVE_WEB),
-    ("groq", "Llama 3.3 70B (Groq) - memory control", "GROQ_API_KEY", "openai", _GROQ, "llama-3.3-70b-versatile", MODEL_MEMORY),
+    # Groq shut llama-3.3-70b-versatile down 2026-08-16; gpt-oss-120b is its named replacement.
+    ("groq", "GPT-OSS 120B (Groq) - memory control", "GROQ_API_KEY", "openai", _GROQ, "openai/gpt-oss-120b", MODEL_MEMORY),
 ]
 
 
@@ -158,7 +160,8 @@ def _ask_openai_style(url, key, model_id, q):
     body = json.dumps({"model": model_id, "messages": [{"role": "user", "content": _prompt(q)}],
                        "temperature": 0.2, "max_tokens": 600}).encode()
     req = urllib.request.Request(url, data=body, headers={
-        "Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+        "Content-Type": "application/json", "Authorization": f"Bearer {key}",
+        "User-Agent": "az-seo-measure/1.0"})   # Groq's edge refuses Python's default agent (403, code 1010)
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         d = json.loads(r.read().decode())
     msg = (d.get("choices") or [{}])[0].get("message", {}) or {}
