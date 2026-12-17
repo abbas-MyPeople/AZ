@@ -2,6 +2,12 @@
  "channel": "UCj-qILzeofW87kiOCZXnVyw",
  "reels": [
   {
+   "id": "h9SUFeFOnV8",
+   "title": "NOOR: the restaurant that runs itself (1 of 18)",
+   "published": "2026-12-17T17:16:40+00:00",
+   "page": "ai-phone-answering-restaurants.html"
+  },
+  {
    "id": "xYbwGNvhZSE",
    "title": "How much do delivery apps keep from a restaurant order? A real $56.96 example",
    "published": "2026-12-16T21:30:59+00:00",
@@ -83,12 +89,6 @@
    "id": "lTmd8N5Omhs",
    "title": "Houston restaurant owners: the app keeps $15 of a $42 order. Free lunch, Nov 17",
    "published": "2026-11-15T21:31:39+00:00",
-   "page": "do-restaurants-lose-money-on-doordash.html"
-  },
-  {
-   "id": "qyniUmltWo0",
-   "title": "Stop Retyping DoorDash Orders: App Orders That Print Straight to Your POS",
-   "published": "2026-11-15T03:34:07+00:00",
    "page": "do-restaurants-lose-money-on-doordash.html"
   }
  ]
